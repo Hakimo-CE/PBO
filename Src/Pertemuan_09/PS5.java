@@ -1,4 +1,4 @@
-package Pertemuan_9;
+package Pertemuan_09;
 
 // SUBCLASS (kelas anak) dari Konsol -> bersama PS4 membentuk Hierarchical Inheritance
 public class PS5 extends Konsol {

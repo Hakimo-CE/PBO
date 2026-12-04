@@ -1,4 +1,4 @@
-package Pertemuan_7;
+package Pertemuan_07;
 
 public class Pelanggan {
     private String nama;

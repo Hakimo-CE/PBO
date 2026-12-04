@@ -1,4 +1,4 @@
-package Pertemuan_8;
+package Pertemuan_08;
 import java.util.Scanner;
 
 class Fruits {

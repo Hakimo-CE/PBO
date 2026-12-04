@@ -1,4 +1,4 @@
-package Pertemuan_9;
+package Pertemuan_09;
 
 // SUBCLASS (kelas anak) dari Konsol -> Single Inheritance
 public class PS4 extends Konsol {

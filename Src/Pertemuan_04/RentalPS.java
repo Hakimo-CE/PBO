@@ -1,4 +1,4 @@
-package Pertemuan_4;
+package Pertemuan_04;
 import java.util.Scanner;
 
 // SISTEM PENYEWAAN PS4 / PS5

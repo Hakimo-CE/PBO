@@ -1,4 +1,4 @@
-package Pertemuan_9;
+package Pertemuan_09;
 
 // SUPERCLASS (kelas induk): berisi atribut dan method yang umum untuk semua konsol.
 public class Konsol {

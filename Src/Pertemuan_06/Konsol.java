@@ -1,4 +1,4 @@
-package Pertemuan_7;
+package Pertemuan_06;
 
 public class Konsol {
     private final String jenis;
