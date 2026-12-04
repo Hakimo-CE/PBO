@@ -1,6 +1,5 @@
 # 📚 Pemrograman Berorientasi Objek (PBO)
 
-# 📚 Pemrograman Berorientasi Objek (PBO)
 
 <kbd>☕ Java</kbd> <kbd>💻 VS Code</kbd> <kbd>🐙 GitHub</kbd> <kbd>📚 Mata Kuliah PBO</kbd> <kbd>✅ Aktif</kbd>
 
