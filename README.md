@@ -65,7 +65,7 @@ Beberapa materi yang dipelajari dalam mata kuliah PBO meliputi:
 | **Pertemuan 8** | Ujian Tengah Semester (UTS) | ✅ Selesai |
 | **Pertemuan 9** | Inheritance (Pewarisan) | ✅ Selesai |
 | **Pertemuan 10** | Polymorphism & Quiz | ✅ Selesai |
-| **Project PS** | Tugas Akhir / Project | 🚧 Proses |
+| **Project PS** | Tugas Akhir / Project | ✅ Selesai |
 
 
 ## 📚 Referensi Belajar
