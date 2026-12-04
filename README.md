@@ -3,8 +3,6 @@
 
 <kbd>☕ Java</kbd> <kbd>💻 VS Code</kbd> <kbd>🐙 GitHub</kbd> <kbd>📚 Mata Kuliah PBO</kbd> <kbd>✅ Aktif</kbd>
 
-Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
-
 
 Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
 
@@ -46,21 +44,36 @@ PBO/
 
 Beberapa materi yang dipelajari dalam mata kuliah PBO meliputi:
 
-- Class dan Object
-- Constructor
+- Tipe Data, Variabel, Method, dan Ekspresi dalam OOP
+- Control Statement
+- Function dan Parameter
 - Encapsulation
-- Inheritance
-- Polymorphism
-- Method Overloading
-- Method Overriding
-- Access Modifier (Public, Private, Protected)
+- Memory Management
+- inheritance
+- polymorphism
 
-## 🚀 Penggunaan
+## 📅 Progress & Daftar Pertemuan
 
-1. Clone repository ini ke komputer.
-2. Buka folder project menggunakan Visual Studio Code.
-3. Pastikan Java sudah terinstal.
-4. Jalankan file Java melalui Visual Studio Code.
+| Pertemuan | Topik / Materi Utama | Status |
+| :--- | :--- | :---: |
+| **Pertemuan 2** | Pengenalan Class & Object | ✅ Selesai |
+| **Pertemuan 3** | Tipe Data, Variabel & Method | ✅ Selesai |
+| **Pertemuan 4** | Control Statement | ✅ Selesai |
+| **Pertemuan 5** | Function & Parameter | ✅ Selesai |
+| **Pertemuan 6** | Encapsulation | ✅ Selesai |
+| **Pertemuan 7** | Memory Management | ✅ Selesai |
+| **Pertemuan 8** | Ujian Tengah Semester (UTS) | ✅ Selesai |
+| **Pertemuan 9** | Inheritance (Pewarisan) | ✅ Selesai |
+| **Pertemuan 10** | Polymorphism & Quiz | ✅ Selesai |
+| **Project PS** | Tugas Akhir / Project | 🚧 Proses |
+
+
+## 📚 Referensi Belajar
+
+- [Dokumentasi Resmi Java (Oracle)](https://oracle.com)
+- [W3Schools Java OOP Tutorial](https://w3schools.com)
+- Modul & Materi Perkuliahan Pemrograman Berorientasi Objek
+
 
 ## 📝 Catatan
 
