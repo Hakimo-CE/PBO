@@ -3,7 +3,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
-public class MainPs {
+public class MainPsaja {
     static Scanner input = new Scanner(System.in);
 
     static int hitungDiskon(int durasi) {
