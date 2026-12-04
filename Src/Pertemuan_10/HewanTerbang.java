@@ -1,4 +1,4 @@
-package Pertemuan_10;
+package pertemuan_10;
 
 public class HewanTerbang extends Hewan {
 
