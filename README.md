@@ -1,10 +1,10 @@
 # 📚 Pemrograman Berorientasi Objek (PBO)
 
-![Java](https://shields.io)
-![VS Code](https://shields.io)
-![GitHub](https://shields.io)
-![Last Commit](https://shields.io)
-![Repo Size](https://shields.io)
+![Java](https://badgen.net)
+![VS Code](https://badgen.net)
+![GitHub](https://badgen.net)
+![Last Commit](https://badgen.net)
+![Repo Size](https://badgen.net)
 
 Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
 
