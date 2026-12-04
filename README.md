@@ -1,8 +1,11 @@
 # 📚 Pemrograman Berorientasi Objek (PBO)
 
-![Java](./assets/java.svg)
-![VS Code](./assets/vscode.svg)
-![GitHub](./assets/github.svg)
+# 📚 Pemrograman Berorientasi Objek (PBO)
+
+<kbd>☕ Java</kbd> <kbd>💻 VS Code</kbd> <kbd>🐙 GitHub</kbd> <kbd>📚 Mata Kuliah PBO</kbd> <kbd>✅ Aktif</kbd>
+
+Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
+
 
 Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
 
