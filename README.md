@@ -1,10 +1,8 @@
 # 📚 Pemrograman Berorientasi Objek (PBO)
 
-![Java](https://badgen.net)
-![VS Code](https://badgen.net)
-![GitHub](https://badgen.net)
-![Last Commit](https://badgen.net)
-![Repo Size](https://badgen.net)
+![Java](./assets/java.svg)
+![VS Code](./assets/vscode.svg)
+![GitHub](./assets/github.svg)
 
 Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
 
