@@ -1,5 +1,11 @@
 # 📚 Pemrograman Berorientasi Objek (PBO)
 
+![Java](https://shields.io)
+![VS Code](https://shields.io)
+![GitHub](https://shields.io)
+![Last Commit](https://shields.io)
+![Repo Size](https://shields.io)
+
 Selamat datang di repository **Pemrograman Berorientasi Objek (PBO)**.
 
 Repository ini berisi kumpulan tugas, latihan, dan project pemrograman yang dibuat menggunakan bahasa Java selama proses pembelajaran mata kuliah Pemrograman Berorientasi Objek.
@@ -59,6 +65,7 @@ Beberapa materi yang dipelajari dalam mata kuliah PBO meliputi:
 ## 📝 Catatan
 
 Seluruh kode program dalam repository ini merupakan Hasil Pelaksanaan ngoding Setiap Minggu Mata Kuliah PBO
+
 ---
 
 Makasih Sudah Melihat repository ini, dengan ini saya akan mengevaluasi apa yang saya kerjakan setiap harinya (karna manusia selalu salah dalam melakukan Perbuatan begitu juga Codingan)
