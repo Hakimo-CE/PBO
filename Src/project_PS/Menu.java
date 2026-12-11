@@ -1,7 +1,8 @@
 package project_PS;
 
-// Daftar makanan & minuman yang dijual di rental
+// [PERTEMUAN 1 - Intro OOP] class Menu: satu objek Menu = satu makanan/minuman
 public class Menu {
+    // [PERTEMUAN 5-6 - Encapsulation] atribut private, diakses lewat getter
     private final String nama;
     private final String kategori;
     private final int harga;
@@ -24,7 +25,8 @@ public class Menu {
         return harga;
     }
 
-    // Daftar menu (mau tambah menu baru? tinggal tambah satu baris di sini)
+    // [PERTEMUAN 2 - Tipe Data & Variabel] ARRAY berisi objek Menu
+    // (mau tambah menu baru? tinggal tambah satu baris di sini)
     public static final Menu[] DAFTAR = {
         new Menu("Indomie Goreng", "Makanan", 8000),
         new Menu("Nasi Goreng", "Makanan", 15000),
@@ -36,6 +38,7 @@ public class Menu {
         new Menu("Minuman Soda", "Minuman", 8000)
     };
 
+    // [PERTEMUAN 4 - Function & Parameter] method static tanpa parameter & tanpa return
     public static void tampilkan() {
         System.out.println("\n=== MENU MAKANAN & MINUMAN ===");
         for (int i = 0; i < DAFTAR.length; i++) {

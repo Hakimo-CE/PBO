@@ -64,12 +64,13 @@ Perbaikan: di dalam catch (InputMismatchException e), buang input yang salah den
 
 # Kode Perbaikan
 ```java
+package Pertemuan_11;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-public class Soal3 {
+public class Soal_03 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        try (Scanner sc = new Scanner(System.in)) {
         while (true) {
             try {
                 System.out.print("Masukkan umur: ");
@@ -81,6 +82,7 @@ public class Soal3 {
                 sc.next();                         // buang input salah dari buffer
             } catch (Exception e) {                // umum paling akhir
                 System.out.println("Terjadi error lain.");
+                }
             }
         }
     }

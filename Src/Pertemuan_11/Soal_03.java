@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Soal_03 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        try (Scanner sc = new Scanner(System.in)) {
         while (true) {
             try {
                 System.out.print("Masukkan umur: ");
@@ -16,6 +16,7 @@ public class Soal_03 {
                 sc.next();                         // buang input salah dari buffer
             } catch (Exception e) {                // umum paling akhir
                 System.out.println("Terjadi error lain.");
+                }
             }
         }
     }
