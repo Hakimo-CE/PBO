@@ -39,4 +39,15 @@ public class Konsol {
     public String getInfo() {
         return jenis + " - Rp" + hargaSewa + "/jam (Stok: " + stok + ")";
     }
+
+    // ===== FITUR KOMPENSASI KERUSAKAN (di-override PS4 & PS5 karena harga barangnya beda) =====
+    // Biaya ganti rugi jika KONSOL-nya rusak
+    public int getHargaGantiKonsol() {
+        return 2000000;
+    }
+
+    // Biaya ganti rugi jika STIK-nya rusak
+    public int getHargaGantiStik() {
+        return 300000;
+    }
 }

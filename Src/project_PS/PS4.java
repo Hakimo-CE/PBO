@@ -1,6 +1,5 @@
 package project_PS;
 
-// SUBCLASS (kelas anak) dari Konsol -> Single Inheritance
 public class PS4 extends Konsol {
 
     public PS4(int stok) {
@@ -11,5 +10,15 @@ public class PS4 extends Konsol {
     public String getFasilitas() {
         // super.getFasilitas() = memanggil method milik superclass
         return super.getFasilitas() + " + controller DualShock 4, Full HD";
+    }
+
+    @Override
+    public int getHargaGantiKonsol() {
+        return 3000000;
+    }
+
+    @Override
+    public int getHargaGantiStik() {
+        return 500000;
     }
 }

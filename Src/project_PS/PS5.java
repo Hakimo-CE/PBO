@@ -1,6 +1,5 @@
 package project_PS;
 
-// SUBCLASS (kelas anak) dari Konsol -> bersama PS4 membentuk Hierarchical Inheritance
 public class PS5 extends Konsol {
 
     public PS5(int stok) {
@@ -11,5 +10,15 @@ public class PS5 extends Konsol {
     public String getFasilitas() {
         // "jenis" bisa dipakai langsung karena bersifat protected di Konsol
         return super.getFasilitas() + " + controller DualSense, 4K, SSD super cepat (" + jenis + ")";
+    }
+
+    @Override
+    public int getHargaGantiKonsol() {
+        return 8000000;
+    }
+
+    @Override
+    public int getHargaGantiStik() {
+        return 1000000;
     }
 }
