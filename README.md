@@ -38,6 +38,7 @@ PBO/
 │   └── project_PS/
 │
 ├── bin/
+├── assets/
 ├── docs/
 └── README.md
 ```
