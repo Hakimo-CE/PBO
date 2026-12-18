@@ -1,6 +1,8 @@
 package project_PS;
+
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 // [PERTEMUAN 1 - Intro OOP] class utama berisi main(), titik awal program dijalankan
@@ -8,9 +10,76 @@ public class Main {
     // [PERTEMUAN 2 - Tipe Data & Variabel] variabel static (dipakai bersama semua method)
     static Scanner input = new Scanner(System.in);
 
-    // [PERTEMUAN 11 - Exception Handling] BELUM DIIMPLEMENTASIKAN.
-    // Nanti: setiap input.nextInt() dibungkus try-catch (InputMismatchException)
-    // supaya program tidak crash kalau user mengetik huruf, lalu minta input ulang.
+    // =====================================================================
+    // [PERTEMUAN 11 - Exception Handling]
+    // =====================================================================
+
+    // [PERTEMUAN 11] Membaca bilangan bulat yang harus berada di antara min dan max.
+    // - while (true)   : mengulang terus sampai input valid
+    // - try            : kode yang berpotensi error (nextInt, dan throw kalau di luar rentang)
+    // - catch spesifik : InputMismatchException (user mengetik huruf) -> ditaruh DULU
+    // - catch umum     : Exception (pesan dari throw) -> ditaruh PALING AKHIR
+    // - break          : keluar dari perulangan ketika input sudah valid
+    static int bacaAngka(String pesan, int min, int max) {
+        int hasil = 0;
+        while (true) {
+            try {
+                System.out.print(pesan);
+                hasil = input.nextInt();
+
+                // [PERTEMUAN 11] Pelontaran Exception: melempar error sendiri kalau nilainya tidak valid
+                if (hasil < min || hasil > max) {
+                    throw new Exception("Angka harus antara " + min + " sampai " + max + "!");
+                }
+                break;   // valid -> keluar dari loop
+            } catch (InputMismatchException e) {            // spesifik dulu
+                System.out.println("Harus berupa angka bulat!");
+                input.next();                                // buang input salah dari buffer
+            } catch (Exception e) {                          // umum paling akhir
+                System.out.println(e.getMessage());
+            }
+        }
+        return hasil;
+    }
+
+    // [PERTEMUAN 11] Method dengan "throws": memberi tahu bahwa method ini bisa melempar Exception
+    // Pemeriksaan stok & jam tutup. Exception ditangkap oleh pemanggilnya (di jalankan()).
+    static void validasiSewa(Konsol konsol, int jamMulai, int durasi) throws Exception {
+        if (konsol.getStok() <= 0) {
+            throw new Exception("Stok " + konsol.getJenis() + " sudah habis!");
+        }
+        if (jamMulai + durasi > 22) {
+            throw new Exception("Penyewaan melewati jam tutup! Rental hanya buka pukul 10.00-22.00.");
+        }
+    }
+
+    // [PERTEMUAN 11] Multi-catch + finally: membagi tagihan untuk patungan
+    static void bagiPatungan(long total) {
+        while (true) {
+            try {
+                System.out.print("\nTagihan dibagi berapa orang? ");
+                int orang = input.nextInt();
+                if (orang < 0) {
+                    System.out.println("Jumlah orang tidak boleh negatif!");
+                    continue;
+                }
+                long perOrang = total / orang;   // orang = 0 -> ArithmeticException
+                // kalau cuma 1 orang, tidak perlu menampilkan pembagian
+                if (orang > 1) {
+                    System.out.println("Per orang bayar: Rp" + perOrang);
+                }
+                break;
+            } catch (InputMismatchException e) {
+                System.out.println("Harus berupa angka bulat!");
+                input.next();
+            } catch (ArithmeticException e) {
+                System.out.println("Pembagian dengan nol tidak diperbolehkan!");
+            } finally {
+                // finally SELALU dijalankan, baik berhasil maupun error
+                System.out.println("--- Pengecekan patungan selesai ---");
+            }
+        }
+    }
 
     // [PERTEMUAN 4 - Function & Parameter] function dengan 1 parameter (durasi) dan nilai balik int
     // [PERTEMUAN 3 - Control Statement] if - else if - return (3 kondisi)
@@ -36,15 +105,19 @@ public class Main {
     }
 
     // [PERTEMUAN 4 - Function & Parameter] function void dengan parameter
-    // [PERTEMUAN 3 - Control Statement] if - else (2 kondisi)
+    // [PERTEMUAN 3 - Control Statement] if (uang cukup / kurang)
+    // Uang harus PAS atau LEBIH. Kalau kurang, pembayaran DITOLAK dan diminta ulang (tidak boleh ngutang)
     static void bayar(long tagihan) {
-        System.out.print("\nUang bayar: ");
-        int bayar = input.nextInt();
+        while (true) {
+            // [PERTEMUAN 11] input uang dibaca lewat bacaAngka() supaya aman dari salah ketik
+            int bayar = bacaAngka("\nUang bayar: ", 0, Integer.MAX_VALUE);
 
-        if (bayar >= tagihan) {
-            System.out.println("LUNAS, kembalian Rp" + (bayar - tagihan));
-        } else {
-            System.out.println("BELUM LUNAS, kurang Rp" + (tagihan - bayar));
+            if (bayar >= tagihan) {
+                System.out.println("LUNAS, kembalian Rp" + (bayar - tagihan));
+                break;   // uang cukup -> pembayaran selesai
+            }
+            System.out.println("DITOLAK! Uang kurang Rp" + (tagihan - bayar)
+                    + ". Gak boleh ngutang, bayar pas atau lebih!");
         }
     }
 
@@ -53,31 +126,21 @@ public class Main {
     static int[] pesanMenu() {
         int[] jumlah = new int[Menu.DAFTAR.length];
 
-        System.out.print("\nMau pesan makanan/minuman? (1 = Ya, 0 = Tidak): ");
-        if (input.nextInt() != 1) {
+        if (bacaAngka("\nMau pesan makanan/minuman? (1 = Ya, 0 = Tidak): ", 0, 1) != 1) {
             return jumlah;
         }
 
         while (true) {
             Menu.tampilkan();
-            System.out.print("Pilih menu: ");
-            int pilih = input.nextInt();
+            // [PERTEMUAN 11] pilihan menu otomatis divalidasi (0 sampai jumlah menu)
+            int pilih = bacaAngka("Pilih menu: ", 0, Menu.DAFTAR.length);
 
-            // [PERTEMUAN 3 - Control Statement] if untuk validasi pilihan
+            // [PERTEMUAN 3 - Control Statement] if
             if (pilih == 0) {
                 break;
             }
-            if (pilih < 1 || pilih > Menu.DAFTAR.length) {
-                System.out.println("Menu tidak tersedia!");
-                continue;
-            }
 
-            System.out.print("Jumlah " + Menu.DAFTAR[pilih - 1].getNama() + ": ");
-            int qty = input.nextInt();
-            if (qty <= 0) {
-                System.out.println("Jumlah harus lebih dari 0!");
-                continue;
-            }
+            int qty = bacaAngka("Jumlah " + Menu.DAFTAR[pilih - 1].getNama() + ": ", 1, 100);
             jumlah[pilih - 1] += qty;
         }
         return jumlah;
@@ -91,16 +154,11 @@ public class Main {
         System.out.println("2. Stik rusak");
         System.out.println("3. Konsol rusak");
         System.out.println("4. Kabel HDMI rusak");
-        System.out.print("Pilih: ");
-        int pilih = input.nextInt();
+        int pilih = bacaAngka("Pilih: ", 1, 4);
 
         // [PERTEMUAN 3 - Control Statement] if untuk memilih kondisi
         if (pilih == 1) {
             System.out.println("Konsol dikembalikan dalam kondisi baik. Tidak ada kompensasi.");
-            return 0;
-        }
-        if (pilih < 2 || pilih > 4) {
-            System.out.println("Pilihan tidak valid, dianggap tidak ada kerusakan.");
             return 0;
         }
 
@@ -117,14 +175,10 @@ public class Main {
             default -> 75000;
         };
 
-        int tingkat;
-        do {
-            System.out.println("Tingkat kerusakan:");
-            System.out.println("1. Ringan (biaya perbaikan 30%)");
-            System.out.println("2. Berat / tidak bisa dipakai (ganti baru 100%)");
-            System.out.print("Pilih: ");
-            tingkat = input.nextInt();
-        } while (tingkat != 1 && tingkat != 2);
+        System.out.println("Tingkat kerusakan:");
+        System.out.println("1. Ringan (biaya perbaikan 30%)");
+        System.out.println("2. Berat / tidak bisa dipakai (ganti baru 100%)");
+        int tingkat = bacaAngka("Pilih: ", 1, 2);
 
         int persen = (tingkat == 1) ? 30 : 100;
         int kompensasi = hargaBarang * persen / 100;
@@ -203,7 +257,21 @@ public class Main {
         // Objek "konsol" & "pelanggan" tetap hidup karena masih dipegang oleh main().
     }
 
+    // [PERTEMUAN 11 - Exception Handling] try - catch - finally di level paling luar:
+    // kalau ada error tak terduga di mana pun, program tidak crash tapi menampilkan pesan,
+    // dan finally memastikan Scanner SELALU ditutup.
     public static void main(String[] args) {
+        try {
+            jalankan();
+        } catch (Exception e) {
+            System.out.println("\nTerjadi kesalahan: " + e.getMessage());
+        } finally {
+            input.close();
+            System.out.println("\n=== Terima kasih sudah menyewa ===");
+        }
+    }
+
+    static void jalankan() {
         // [PERTEMUAN 2 - Tipe Data & Variabel] variabel bertipe objek (DateTimeFormatter)
         DateTimeFormatter format = DateTimeFormatter.ofPattern("HH.mm");
 
@@ -212,11 +280,9 @@ public class Main {
         System.out.println("Jam tutup  : 22.00");
         System.out.println("--------------------------");
 
-        System.out.print("Stok PS4: ");
-        int stokps4 = input.nextInt();      // [PERTEMUAN 2] tipe data int
-
-        System.out.print("Stok PS5: ");
-        int stokps5 = input.nextInt();
+        // [PERTEMUAN 2] tipe data int; [PERTEMUAN 11] dibaca lewat bacaAngka() yang aman dari salah ketik
+        int stokps4 = bacaAngka("Stok PS4: ", 0, 100);
+        int stokps5 = bacaAngka("Stok PS5: ", 0, 100);
         input.nextLine();
 
         // [PERTEMUAN 1 - Intro OOP] membuat OBJEK dengan "new"
@@ -230,65 +296,41 @@ public class Main {
         System.out.print("No. HP: ");
         String noHp = input.nextLine();
 
-        System.out.print("Tipe pelanggan (1 = Reguler, 2 = Member): ");
-        int tipe = input.nextInt();
+        int tipe = bacaAngka("Tipe pelanggan (1 = Reguler, 2 = Member): ", 1, 2);
 
         // [PERTEMUAN 3 - Control Statement] switch expression untuk memilih jenis objek
         // [PERTEMUAN 10 - Polymorphism] UPCASTING: PelangganMember disimpan di variabel bertipe Pelanggan
         Pelanggan pelanggan = switch (tipe) {
             case 1 -> new Pelanggan(nama, noHp);
-            case 2 -> new PelangganMember(nama, noHp);
-            default -> null;
+            default -> new PelangganMember(nama, noHp);
         };
-
-        if (pelanggan == null) {
-            System.out.println("Pilihan tipe pelanggan salah!");
-            input.close();
-            return;
-        }
 
         // [PERTEMUAN 8-9 - Inheritance] getInfo() dipakai dari superclass Konsol oleh PS4 dan PS5
         System.out.println("\n1. " + ps4.getInfo());
         System.out.println("2. " + ps5.getInfo());
 
-        System.out.print("Pilih konsol: ");
-        int pilihan = input.nextInt();
+        int pilihan = bacaAngka("Pilih konsol: ", 1, 2);
 
-        Konsol konsol;
+        // [PERTEMUAN 3 - Control Statement] if - else
+        Konsol konsol = (pilihan == 1) ? ps4 : ps5;
 
-        // [PERTEMUAN 3 - Control Statement] SWITCH
-        switch (pilihan) {
-            case 1 -> konsol = ps4;
-            case 2 -> konsol = ps5;
-            default -> {
-                System.out.println("Pilihan salah!");
-                input.close();
-                return;
-            }
-        }
+        int jamMulai = bacaAngka("Jam mulai bermain (10-21): ", 10, 21);
+        int durasi = bacaAngka("Durasi bermain (jam): ", 1, 12);
 
-        System.out.print("Jam mulai bermain (10-21): ");
-        int jamMulai = input.nextInt();
-
-        System.out.print("Durasi bermain (jam): ");
-        int durasi = input.nextInt();
-
-        // [PERTEMUAN 3 - Control Statement] if dengan operator logika || (atau)
-        if (durasi <= 0 || jamMulai < 10 || jamMulai >= 22 || konsol.getStok() <= 0) {
-            System.out.println("Input tidak valid atau stok habis!");
-            input.close();
+        // [PERTEMUAN 11 - Exception Handling] memanggil method yang memakai "throws":
+        // wajib dibungkus try-catch. Kalau gagal, tampilkan pesan error lalu hentikan penyewaan.
+        try {
+            validasiSewa(konsol, jamMulai, durasi);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
             return;
+        } finally {
+            // [PERTEMUAN 11] finally SELALU dijalankan: berhasil, error, bahkan saat "return" di atas
+            System.out.println("--- Validasi penyewaan selesai ---");
         }
 
         LocalTime mulai = LocalTime.of(jamMulai, 0);
         LocalTime selesai = mulai.plusHours(durasi);
-
-        if (jamMulai + durasi > 22) {
-            System.out.println("Penyewaan melewati jam tutup!");
-            System.out.println("Rental hanya buka pukul 10.00-22.00.");
-            input.close();
-            return;
-        }
 
         // [PERTEMUAN 4 - Function & Parameter] memanggil function pesanMenu() (nilai baliknya array)
         int[] pesanan = pesanMenu();
@@ -340,6 +382,9 @@ public class Main {
 
         bayar(total);
 
+        // [PERTEMUAN 11 - Exception Handling] patungan: multi-catch + finally
+        bagiPatungan(total);
+
         System.out.println("Sisa stok   : " + konsol.getStok());
 
         System.out.println("\n=== INFORMASI PEMILIK ===");
@@ -363,7 +408,5 @@ public class Main {
         System.out.println("   durasi di main() tetap     = " + durasi + " (tidak ikut berubah)");
         System.out.println();
         variabelReferensi(konsol, pelanggan);                   // c. call frames - reference variables
-
-        input.close();
     }
 }

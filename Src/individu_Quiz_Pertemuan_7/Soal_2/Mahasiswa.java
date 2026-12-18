@@ -1,4 +1,4 @@
-package individu_Quiz;
+package Soal_2;
 public class Mahasiswa {
     private String nim;
     private String nama;

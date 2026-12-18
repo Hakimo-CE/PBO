@@ -1,4 +1,4 @@
-package individu_Quiz;
+package Soal_1;
 class buku {
     String judul;
     String penulis;

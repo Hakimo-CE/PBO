@@ -1,4 +1,5 @@
 package project_PS;
+
 // [PERTEMUAN 1 - Intro OOP] class Pelanggan
 // [PERTEMUAN 8-9 - Inheritance] SUPERCLASS: pelanggan REGULER, diwarisi oleh PelangganMember
 public class Pelanggan {

@@ -1,4 +1,5 @@
 package project_PS;
+
 // [PERTEMUAN 8-9 - Inheritance] SUBCLASS dari Pelanggan (extends) -> Single Inheritance
 public class PelangganMember extends Pelanggan {
 

@@ -1,4 +1,4 @@
-package individu_Quiz;
+package Soal_2;
 import java.util.Scanner;
 
 public class Mainmahasiswa {

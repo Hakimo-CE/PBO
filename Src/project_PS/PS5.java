@@ -1,4 +1,5 @@
 package project_PS;
+
 // [PERTEMUAN 8-9 - Inheritance] SUBCLASS dari Konsol (extends) -> bersama PS4 membentuk Hierarchical Inheritance
 public class PS5 extends Konsol {
 

@@ -1,4 +1,5 @@
 package project_PS;
+
 // [PERTEMUAN 1 - Intro OOP] Konsol adalah CLASS (cetakan). Objeknya dibuat dengan "new" di Main.java
 // [PERTEMUAN 8-9 - Inheritance] Konsol = SUPERCLASS (kelas induk), diwarisi oleh PS4 dan PS5
 public class Konsol {
