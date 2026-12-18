@@ -34,6 +34,7 @@ PBO/
 │   ├── Pertemuan_9/
 │   ├── Pertemuan_10/
 │   ├── Pertemuan_11/
+│   ├── Pertemuan_12/
 │   └── project_PS/
 │
 ├── bin/
@@ -65,8 +66,9 @@ Beberapa materi yang dipelajari dalam mata kuliah PBO meliputi:
 | **Pertemuan 7** | Memory Management | ✅ Selesai |
 | **Pertemuan 8** | Ujian Tengah Semester (UTS) | ✅ Selesai |
 | **Pertemuan 9** | Inheritance (Pewarisan) | ✅ Selesai |
-| **Pertemuan 10** | Polymorphism & Quiz | ✅ Selesai |
-| **Pertemuan 11** | Polymorphism & Quiz | ✅ Selesai |
+| **Pertemuan 10** | Polymorphism | ✅ Selesai |
+| **Pertemuan 11** | Exception Handling | ✅ Selesai |
+| **Pertemuan 12** | Standard Template Library | ✅ Selesai |
 | **Project PS** | Tugas Akhir / Project | 🚧 Proses |
 
 
